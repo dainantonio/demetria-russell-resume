@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demetria Russell | Social Work Professional</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Light Mode Variables */
+            --primary-color: #1a365d; /* Navy Blue */
+            --secondary-color: #2b6cb0; /* Lighter Blue */
+            --accent-color: #e2e8f0; /* Light Gray/Blueish */
+            --text-dark: #2d3748;
+            --text-medium: #4a5568;
+            --text-light: #718096;
+            --white: #ffffff;
+            --bg-light: #f7fafc;
+            --bg-card: #ffffff;
+            --success: #48bb78;
+            --border-color: #e2e8f0;
+            --sidebar-width: 280px;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sidebar-bg: linear-gradient(180deg, #1a365d 0%, #152b4a 100%);
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --primary-color: #63b3ed; /* Light Blue for dark mode accent */
+            --secondary-color: #90cdf4;
+            --accent-color: #2d3748;
+            --text-dark: #f7fafc;
+            --text-medium: #e2e8f0;
+            --text-light: #a0aec0;
+            --white: #1a202c; /* Dark card bg */
+            --bg-light: #171923; /* Dark body bg */
+            --bg-card: #2d3748;
+            --border-color: #4a5568;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --sidebar-bg: linear-gradient(180deg, #1a202c 0%, #000000 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* --- Sidebar Navigation --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: #ffffff;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            z-index: 1000;
+            overflow-y: auto;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-summary {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .profile-img-placeholder {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #ffffff;
+            border: 4px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .profile-name {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .profile-title {
+            font-size: 0.9rem;
+            color: #cbd5e0;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .nav-links {
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            color: #a0aec0;
+            text-decoration: none;
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255,255,255,0.1);
+            color: #ffffff;
+            transform: translateX(5px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .nav-links a i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Toggle Switch */
+        .theme-toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            color: #cbd5e0;
+            font-size: 0.9rem;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 22px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255,255,255,0.2);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--secondary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(18px);
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0.85rem;
+            background-color: #ffffff;
+            color: #1a365d;
+            text-decoration: none;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            gap: 8px;
+        }
+
+        .btn-download:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 3rem 4rem;
+            max-width: 1400px;
+            width: 100%; /* Ensure proper flex sizing */
+        }
+
+        /* --- Header Section --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-info h1 {
+            font-family: 'Lato', sans-serif;
+            font-size: 3rem;
+            color: var(--primary-color);
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .header-info p {
+            font-size: 1.25rem;
+            color: var(--text-medium);
+            font-weight: 400;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: flex-end;
+            margin-top: 0.5rem;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-info span:hover {
+            transform: translateX(-5px);
+            border-color: var(--secondary-color);
+        }
+
+        .contact-info i {
+            margin-right: 0.75rem;
+            color: var(--secondary-color);
+        }
+
+        /* --- Dashboard Cards --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.75rem;
+            border-radius: 1.25rem;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--secondary-color);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            color: var(--secondary-color);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-right: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        body.dark-mode .stat-icon {
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        .stat-details h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-details p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* --- Content Sections --- */
+        .section-title {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+            margin-left: 1.5rem;
+        }
+
+        .content-card {
+            background: var(--bg-card);
+            border-radius: 1.25rem;
+            box-shadow: var(--card-shadow);
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .content-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* About Section */
+        .about-text {
+            color: var(--text-medium);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Experience Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            padding-bottom: 3rem;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .timeline-item:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            border: 4px solid var(--bg-card);
+            box-shadow: 0 0 0 2px var(--secondary-color);
+            transition: background-color 0.3s ease;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .job-company {
+            color: var(--secondary-color);
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-left: 0.5rem;
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            background: var(--accent-color);
+            padding: 0.35rem 1rem;
+            border-radius: 2rem;
+        }
+        
+        body.dark-mode .job-date {
+            color: var(--text-dark);
+        }
+
+        .job-details {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .job-details li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 0.85rem;
+            color: var(--text-medium);
+            font-size: 1.05rem;
+        }
+
+        .job-details li::before {
+            content: "\f00c"; /* FontAwesome check */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-size: 0.9rem;
+            top: 5px;
+        }
+
+        /* Skills Pills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-pill {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 0.6rem 1.25rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            cursor: default;
+        }
+
+        .skill-pill:hover {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        body.dark-mode .skill-pill {
+            background-color: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+        }
+        
+        body.dark-mode .skill-pill:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        /* Education */
+        .edu-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .edu-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .edu-icon {
+            width: 56px;
+            height: 56px;
+            background-color: rgba(72, 187, 120, 0.1);
+            color: var(--success);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .edu-content h4 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .edu-content p {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            padding: 0.85rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-light);
+            color: var(--text-dark);
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .btn-submit {
+            padding: 0.85rem;
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .contact-card-info {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem;
+            border-radius: 0.5rem;
+            z-index: 2000;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1.5rem 2rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 3rem;
+                gap: 1.5rem;
+            }
+            
+            .contact-info {
+                align-items: flex-start;
+                width: 100%;
+            }
+            
+            .header-info h1 {
+                font-size: 2.25rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-card {
+                padding: 1.5rem;
+            }
+            
+            .timeline-item {
+                padding-left: 1.5rem;
+            }
+            
+            .job-title {
+                font-size: 1.15rem;
+            }
+            
+            .job-company {
+                display: block;
+                margin-left: 0;
+                margin-top: 0.25rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .sidebar, .menu-toggle, .btn-download, .theme-toggle-container, .btn-submit, .section-title::after {
+                display: none;
+            }
+            .main-content {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                max-width: none;
+            }
+            body {
+                background: white;
+                color: black;
+                display: block;
+            }
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                border-bottom: 2px solid #000;
+                margin-bottom: 2rem;
+                padding-bottom: 1rem;
+            }
+            .contact-info {
+                align-items: flex-end;
+            }
+            .stat-card, .content-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 1.5rem;
+                padding: 1.5rem;
+            }
+            .timeline-item {
+                break-inside: avoid;
+            }
+            a {
+                text-decoration: none;
+                color: black;
+            }
+            .contact-grid {
+                display: none; /* Hide interactive form in print */
+            }
+            /* Force light mode variables for print */
+            :root {
+                --text-dark: #000000;
+                --text-medium: #333333;
+                --text-light: #555555;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="profile-summary">
+            <div class="profile-img-placeholder">
+                DR
+            </div>
+            <div class="profile-name">Demetria Russell</div>
+            <div class="profile-title">CPS Supervisor &<br>Future Training Coordinator</div>
+        </div>
+
+        <div class="theme-toggle-container">
+            <span>Dark Mode</span>
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#summary" class="active"><i class="fas fa-user"></i> Summary</a></li>
+            <li><a href="#experience"><i class="fas fa-briefcase"></i> Experience</a></li>
+            <li><a href="#skills"><i class="fas fa-lightbulb"></i> Skills</a></li>
+            <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button class="btn-download" onclick="window.print()">
+                <i class="fas fa-file-pdf"></i> Download PDF
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Header -->
+        <header>
+            <div class="header-info reveal">
+                <h1>Demetria Russell</h1>
+                <p>Licensed Social Worker (LSW) | Child Welfare Expert</p>
+            </div>
+            <div class="contact-info reveal">
+                <span><i class="fas fa-map-marker-alt"></i> Chesapeake, OH</span>
+                <span><i class="fas fa-phone"></i> (304) 208-0628</span>
+                <span><i class="fas fa-envelope"></i> demetriarussell2014@gmail.com</span>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid reveal">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-details">
+                    <h3 class="counter" data-target="17">0</h3>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left-color: #48bb78; --secondary-color: #48bb78;">
+                <div class="stat-icon" style="background-color: rgba(72, 187, 120, 0.1);">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-details">
+                    <h3 class="counter" data-target="2">0</h3>
+                    <p>Teams Led</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left-color: #ed8936; --secondary-color: #ed8936;">
+                <div class="stat-icon" style="background-color: rgba(237, 137, 54, 0.1);">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="stat-details">
+                    <h3 class="counter" data-target="2025">0</h3>
+                    <p>MSW Expected</p>
+                </div>
+            </div>
+            <div class="stat-card" style="border-left-color: #9f7aea; --secondary-color: #9f7aea;">
+                <div class="stat-icon" style="background-color: rgba(159, 122, 234, 0.1);">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>Active</h3>
+                    <p>WV License</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <section id="summary" class="reveal">
+            <h2 class="section-title"><i class="fas fa-user-circle" style="margin-right: 12px;"></i> Professional Summary</h2>
+            <div class="content-card">
+                <p class="about-text">
+                    Dedicated Child Welfare Leader with over 17 years of specialized experience within the West Virginia CPS system. Proven expertise in high-stakes case management supervision, staff mentorship, and crisis intervention. Leveraging a Master of Social Work (2025) and deep institutional knowledge to transition into Training Program Assessment and Evaluation, aiming to enhance workforce competency and drive systemic improvements in child welfare outcomes.
+                </p>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="reveal">
+            <h2 class="section-title"><i class="fas fa-briefcase" style="margin-right: 12px;"></i> Professional Experience</h2>
+            <div class="content-card">
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-header">
+                        <div>
+                            <span class="job-title">CPS Supervisor</span>
+                            <span class="job-company">| DHHR, West Virginia</span>
+                        </div>
+                        <span class="job-date">June 2022 – Present</span>
+                    </div>
+                    <ul class="job-details">
+                        <li><strong>Strategic Oversight:</strong> Direct clinical and administrative supervision for a unit of CPS caseworkers, ensuring strict adherence to West Virginia policies and federal mandates.</li>
+                        <li><strong>Quality Assurance:</strong> Review and approve comprehensive case plans and safety assessments, maintaining 100% compliance with documentation standards.</li>
+                        <li><strong>Staff Development:</strong> Mentor staff through complex crisis interventions and court proceedings, fostering professional growth and reducing turnover in a high-stress environment.</li>
+                        <li><strong>Community Liaison:</strong> Spearhead collaboration with law enforcement, legal professionals, and medical providers to secure vital resources for vulnerable families.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-header">
+                        <div>
+                            <span class="job-title">Senior CPS Worker</span>
+                            <span class="job-company">| DHHR, West Virginia</span>
+                        </div>
+                        <span class="job-date">Aug 2020 – June 2022</span>
+                    </div>
+                    <ul class="job-details">
+                        <li><strong>Complex Case Management:</strong> Managed a high-acuity caseload involving severe trauma, substance abuse, and domestic violence, ensuring impeccable Title IV-E eligibility documentation.</li>
+                        <li><strong>Mentorship:</strong> Served as a primary mentor for new caseworkers, accelerating onboarding through on-the-job coaching and evidence-based resource sharing.</li>
+                        <li><strong>Risk Mitigation:</strong> Synthesized complex case data to conduct advanced risk assessments and safety planning, delivering expert testimony in legal proceedings.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-header">
+                        <div>
+                            <span class="job-title">CPS Worker</span>
+                            <span class="job-company">| DHHR, West Virginia</span>
+                        </div>
+                        <span class="job-date">Aug 2008 – Aug 2020</span>
+                    </div>
+                    <ul class="job-details">
+                        <li><strong>Investigation:</strong> Conducted thorough investigations into allegations of abuse and neglect, consistently applying statutory laws to ensure child safety.</li>
+                        <li><strong>Service Delivery:</strong> Facilitated crisis intervention and family preservation services, navigating rural socio-economic challenges to support family stability.</li>
+                        <li><strong>Documentation:</strong> Maintained rigorous records and data collection, supporting critical court decisions and permanency outcomes.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="reveal">
+            <h2 class="section-title"><i class="fas fa-layer-group" style="margin-right: 12px;"></i> Core Competencies</h2>
+            <div class="content-card">
+                <div class="skills-container">
+                    <div class="skill-pill">Clinical Supervision</div>
+                    <div class="skill-pill">Crisis Intervention</div>
+                    <div class="skill-pill">Performance Evaluation</div>
+                    <div class="skill-pill">Policy Compliance (WV Code Chapter 49)</div>
+                    <div class="skill-pill">Data-Driven Decision Making</div>
+                    <div class="skill-pill">Family-Centered Practice</div>
+                    <div class="skill-pill">Trauma-Informed Care</div>
+                    <div class="skill-pill">Interagency Partnerships</div>
+                    <div class="skill-pill">Court Testimony</div>
+                    <div class="skill-pill">Training & Mentorship</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="reveal">
+            <h2 class="section-title"><i class="fas fa-university" style="margin-right: 12px;"></i> Education & Certifications</h2>
+            <div class="content-card">
+                
+                <div class="edu-item">
+                    <div class="edu-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="edu-content">
+                        <h4>Master of Social Work (MSW)</h4>
+                        <p>Concord University, Athens, WV | <em>Expected May 2025</em></p>
+                    </div>
+                </div>
+
+                <div class="edu-item">
+                    <div class="edu-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="edu-content">
+                        <h4>Bachelor of Science in Social Work (BSW)</h4>
+                        <p>Eastern University, Wayne, PA | <em>May 2004</em></p>
+                    </div>
+                </div>
+
+                <div class="edu-item">
+                    <div class="edu-icon">
+                        <i class="fas fa-id-badge"></i>
+                    </div>
+                    <div class="edu-content">
+                        <h4>Licensed Social Worker (LSW)</h4>
+                        <p>State of West Virginia</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact" class="reveal">
+            <h2 class="section-title"><i class="fas fa-envelope-open-text" style="margin-right: 12px;"></i> Get in Touch</h2>
+            <div class="content-card">
+                <div class="contact-grid">
+                    <div class="contact-card-info">
+                        <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Reach Out Directly</h3>
+                        <p style="margin-bottom: 2rem; color: var(--text-medium);">
+                            I am currently available for discussions regarding Training Program Assessment and Evaluation Coordinator roles.
+                        </p>
+                        <div class="contact-info" style="align-items: flex-start;">
+                            <span><i class="fas fa-map-marker-alt"></i> Chesapeake, OH</span>
+                            <span><i class="fas fa-phone"></i> (304) 208-0628</span>
+                            <span><i class="fas fa-envelope"></i> demetriarussell2014@gmail.com</span>
+                            <span><i class="fab fa-linkedin"></i> linkedin.com/in/demetriarussell</span>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('This is a demo form. In a real deployment, this would send an email.');">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" class="form-control" placeholder="I'd like to discuss an opportunity..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Sidebar Toggle for Mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Active Link Highlighting on Scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 300)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Close sidebar on mobile if open
+                const sidebar = document.getElementById('sidebar');
+                if(window.innerWidth <= 1024) {
+                    sidebar.classList.remove('active');
+                }
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Check for saved user preference
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            body.classList.add(currentTheme);
+            if (currentTheme === 'dark-mode') {
+                themeToggle.checked = true;
+            }
+        }
+
+        themeToggle.addEventListener('change', function() {
+            if (this.checked) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark-mode');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('theme', '');
+            }
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+
+        // Number Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        let hasAnimated = false;
+
+        function animateCounters() {
+            if(hasAnimated) return;
+            
+            const statsSection = document.querySelector('.stats-grid');
+            const sectionPos = statsSection.getBoundingClientRect().top;
+            const screenPos = window.innerHeight / 1.3;
+
+            if(sectionPos < screenPos) {
+                counters.forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const increment = target / 50; 
+                    
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        if(count < target) {
+                            counter.innerText = Math.ceil(count + increment);
+                            setTimeout(updateCount, 40);
+                        } else {
+                            counter.innerText = target + (target === 17 ? "+" : ""); // Add + specifically for years
+                        }
+                    };
+                    updateCount();
+                });
+                hasAnimated = true;
+            }
+        }
+        window.addEventListener('scroll', animateCounters);
+        // Trigger on load if already in view
+        setTimeout(animateCounters, 500);
+
+    </script>
+</body>
+</html>
